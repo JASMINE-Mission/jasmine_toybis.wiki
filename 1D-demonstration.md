@@ -11,3 +11,7 @@ Each time we solve for $\Delta p$ we do the following:
 
 **NOTES**
 - The functions are mapped either along the sources axis (fixed epoch) or along the epochs axis (one source). That also applies to the derivatives. The gradient function has to be mapped. However, because the calibrations are constant in time, the mapping along the calibration axis has to be done twice: for all sources and for all epochs. _Can this strategy be scaled up to time-dependent calibrations?_
+- The Design matrix shape changes depending on the block being optimized. 
+> * If optimizing the attitude, $D$ has as many rows as sources and as many columns as parameters in the attitude (two in this case).
+> * If optimizing the source parameters, $D$ has as many rows as epochs the source has been observed and as many columns as parameters we are solving for in the source (three in this case).
+> * If optimizing the calibration, $D$ has as many rows as the sum of the of number of sources times the number of observations per source, and as many columns as parameters in the calibration (three in this case).
