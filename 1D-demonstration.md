@@ -15,3 +15,4 @@ Each time we solve for $\Delta p$ we do the following:
 > * If optimizing the attitude, $D$ has as many rows as sources and as many columns as parameters in the attitude (two in this case).
 > * If optimizing the source parameters, $D$ has as many rows as epochs the source has been observed and as many columns as parameters we are solving for in the source (three in this case).
 > * If optimizing the calibration, $D$ has as many rows as the sum of the of number of sources times the number of observations per source, and as many columns as parameters in the calibration (three in this case).
+- The normalized matrix, on the other hand, will always be a square matrix the size of the parameters being fitted. In the case of the source parameters of one source, in this example, this is a 3x3 matrix. In the case of the attitude parameters of one exposure, in this example, this is a 2x2 matrix. 
